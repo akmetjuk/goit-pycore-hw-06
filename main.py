@@ -1,5 +1,5 @@
+from MyAssistant import MyPersonalAssistance as MPA
 from MyAssistant import ABook
-
 
 if __name__ == "__main__":
     # Створення нової адресної книги
@@ -38,3 +38,6 @@ if __name__ == "__main__":
     # Виведення всіх записів у книзі, що залишилися після видалення
     for name, record in book.data.items():
         print(record)
+
+    print("\n--- Running Assistant Bot ---\n")
+    assistant = MPA.main()
