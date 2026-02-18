@@ -144,6 +144,8 @@ class AddressBook(UserDict):
         record = self.find(name)
         if not record:
             raise KeyError(f"Contact '{name}' not found.")
+        if not record.find_phone(current_phone):
+            raise ValueError(f"Phone '{current_phone}' not found for contact '{name}'.")
         record.edit_phone(current_phone, new_phone)
 
     def delete(self, name: str):

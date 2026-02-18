@@ -37,8 +37,6 @@ def change_contact(args: list[str], contacts: ABook.AddressBook) -> str:
     if len(args) != 2:
         raise ValueError("Invalid number of arguments. Expecting NAME and PHONE.")
     name, phone = args
-    if not contacts:
-        raise ValueError("Contacts not found.")
     record = contacts.find(name)
     if not record:
         raise KeyError(f"Contact '{name}' not found.")
